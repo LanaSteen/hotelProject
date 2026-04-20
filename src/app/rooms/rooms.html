@@ -1,1 +1,19 @@
-<p>rooms works!</p>
+
+
+    <div class="card">
+      <img [src]="hotel.featuredImage" alt="" />
+      <h2>{{ hotel.name }}</h2>
+      <p>{{ hotel.city }} - {{ hotel.address }}</p>
+
+
+      @for (item of hotel.rooms; track $index) {
+           <img [src]="item.images[0].source" alt="">
+           <h3>{{ item.name }}</h3>
+           <p>{{ item.maximumGuests }}</p>
+           <p>{{ item.pricePerNight }}</p>
+           <button routerLink ="/booking" [queryParams]="{id : item.id}">Book Now</button>
+
+           
+      }
+
+    </div>

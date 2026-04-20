@@ -18,7 +18,23 @@ export class Api {
   register(user : any){
      return this.http.post("https://rentcar.stepprojects.ge/api/Users/register", user)
   }
+
+  getAll(){
+     return this.http.get("https://hotelbooking.stepprojects.ge/api/Hotels/GetAll")
+  }
+
+  getHotelById(id : number){
+    return this.http.get(`https://hotelbooking.stepprojects.ge/api/Hotels/GetHotel/${id}`)
+  }
+
+  getRoomById(id : number){
+     return this.http.get(`https://hotelbooking.stepprojects.ge/api/Rooms/GetRoom/${id}`)
+  }
   
+
+  bookRoom(room : any){
+    return this.http.post("https://hotelbooking.stepprojects.ge/api/Booking", room, {responseType : 'text'})
+  }
 
 }
 

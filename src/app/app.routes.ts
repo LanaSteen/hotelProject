@@ -35,6 +35,11 @@ export const routes: Routes = [
     loadComponent : () => import('./booked-rooms/booked-rooms').then(m => m.BookedRooms),
     canActivate : [authGuard]
   },
+   {
+    path : "booking",
+    loadComponent : () => import('./booking/booking').then(m => m.Booking),
+    canActivate : [authGuard]
+  },
   {
     path : "**",
     loadComponent : () => import('./error/error').then(m => m.Error)

@@ -15,8 +15,11 @@ export class Login {
   }
 
   login(loginForm : any){
-     this.api.login(loginForm.value).subscribe((res : any) => {
+     this.api.login(loginForm.value).subscribe({
+      next : (res : any) => {
       localStorage.setItem("token", res.token)
+     },
+     error : (er) => alert(er.message)
      })
   }
 }
